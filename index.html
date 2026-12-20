@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Шпора ОГЭ: ядерная физика</title>
-<meta name="claude:search" content="Шпаргалка по ядерной физике и квантам для ОГЭ по физике. Вводишь слово, например полураспад или альфа-распад, и сайт показывает формулы и правила. Есть калькулятор полураспада. Тёмная и светлая тема, удобно на телефоне.">
+<meta name="claude:search" content="Шпаргалка по ядерной физике и квантам для ОГЭ по физике. Вводишь слово, например полураспад или альфа-распад, и сайт показывает формулы и правила. Есть вкладка «Что такое…?» с определениями терминов и формулами и калькулятор полураспада. Тёмная и светлая тема, удобно на телефоне.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#f6f7fb;--card:#fff;--tx:#1b1d2a;--mut:#6b7086;--ac:#4f46e5;--acbg:#eceafd;--bd:#e3e5ef;--fb:#f1f2f8;
@@ -39,7 +39,11 @@ th{background:var(--fb)}
 .row{display:flex;gap:8px}
 .row input{flex:1;min-width:0;width:auto}
 .row select{width:42%}
-.calc .hid{display:none}
+.hid{display:none!important}
+.tabs{display:flex;gap:8px;margin:8px 0 12px}
+.tab{flex:1;padding:12px 8px;border-radius:12px;border:2px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-weight:600;cursor:pointer}
+.tab.on{background:var(--ac);border-color:var(--ac);color:var(--bg)}
+.lbl{font-size:13px;color:var(--mut);margin:4px 0}
 .emp{text-align:center;color:var(--mut);padding:26px 8px}
 .all{display:block;width:100%;margin:6px 0 14px;padding:12px;border-radius:12px;border:1px dashed var(--ac);background:none;color:var(--ac);font:inherit;cursor:pointer}
 </style>
@@ -47,10 +51,12 @@ th{background:var(--fb)}
 <body>
 <div class="w">
 <h1>⚛️ Шпора ОГЭ: ядерная физика</h1>
-<p class="sub">Напиши, что нужно (например «полураспад», «альфа», «Z и N»), и выдаст шпору.</p>
+<div class="tabs"><button class="tab on" data-t="g">📖 Что такое…?</button><button class="tab" data-t="s">📋 Шпора по темам</button></div>
+<div id="p-g"><div class="sb"><input id="g" type="search" placeholder="Что такое… (например: полураспад)" autocomplete="off" enterkeyhint="search"></div><div class="lbl">Частые слова:</div><div class="chips" id="gchips"></div><div id="gres"></div></div>
+<div id="p-s" class="hid"><p class="sub">Вся шпора по темам. Выбери тему или напиши слово.</p>
 <div class="sb"><input id="q" type="search" placeholder="Что ищем? Например: полураспад" autocomplete="off" enterkeyhint="search"></div>
 <div class="chips" id="chips"></div>
-<div id="res"></div>
+<div id="res"></div></div>
 </div>
 <script>
 var D=[
@@ -124,6 +130,51 @@ document.addEventListener('click',function(e){if(e.target.id==='all')showAll()})
 D.forEach(function(d){var b=document.createElement('button');b.className='chip';b.textContent=d.s;b.onclick=function(){q.value=d.s;search();window.scrollTo({top:0,behavior:'smooth'})};chips.appendChild(b)});
 q.addEventListener('input',search);
 search();
+var G=[
+{n:'Период полураспада',p:1,k:'полураспад период полураспада закон радиоактивного распада половина t',d:'Время T, за которое распадается половина радиоактивных ядер. Нагревом и давлением его не изменить.',f:'N = N₀ / 2^(t/T)<br>N₀ было, N осталось, t прошло, T период',e:'T = 10 суток, было 80 г. Через 30 суток t/T = 3, значит 80 / 2³ = 10 г.'},
+{n:'Радиоактивность',k:'радиоактивность беккерель самопроизвольный распад',d:'Самопроизвольный распад неустойчивых ядер с излучением α, β или γ. Открыл Беккерель в 1896.'},
+{n:'Альфа-распад',p:1,k:'альфа α распад излучение гелий',d:'Ядро выбрасывает ядро гелия ⁴₂He, заряд +2. Слабо проникает: останавливает лист бумаги.',f:'A − 4, Z − 2',e:'²³⁸₉₂U → ²³⁴₉₀Th + ⁴₂He'},
+{n:'Бета-распад',p:1,k:'бета β распад излучение электрон',d:'Нейтрон в ядре превращается в протон, вылетает электрон ⁰₋₁e (заряд −1). Проходит несколько мм алюминия.',f:'A не меняется, Z + 1',e:'¹⁴₆C → ¹⁴₇N + ⁰₋₁e'},
+{n:'Гамма-излучение',p:1,k:'гамма γ излучение фотоны',d:'Поток фотонов большой энергии, без заряда, в магнитном поле не отклоняется. Самое проникающее: держат свинец и бетон.',f:'A и Z не меняются'},
+{n:'Нуклон',k:'нуклон нуклоны',d:'Общее название протона и нейтрона, из них состоит ядро.'},
+{n:'Протон',k:'протон заряд',d:'Положительная частица в ядре. Заряд +1 (1,6·10⁻¹⁹ Кл), масса ≈ 1 а.е.м.',f:'¹₁p'},
+{n:'Нейтрон',k:'нейтрон',d:'Частица ядра без заряда, масса ≈ 1 а.е.м.',f:'¹₀n'},
+{n:'Электрон',k:'электрон',d:'Отрицательная частица, летает вокруг ядра. Заряд −1, масса примерно в 1840 раз меньше протона.',f:'⁰₋₁e'},
+{n:'Зарядовое число Z',p:1,k:'зарядовое число z заряд протоны номер элемента менделеев',d:'Число протонов в ядре. Это же номер элемента в таблице Менделеева и число электронов в атоме.'},
+{n:'Массовое число A',p:1,k:'массовое число a нейтроны нуклоны',d:'Общее число нуклонов (протонов и нейтронов) в ядре.',f:'N = A − Z<br>N число нейтронов',e:'Уран ²³⁵₉₂U: нейтронов 235 − 92 = 143.'},
+{n:'Изотопы',p:1,k:'изотоп изотопы',d:'Атомы одного элемента: Z одинаковое, A разное (разное число нейтронов).',e:'¹₁H, ²₁H, ³₁H'},
+{n:'Планетарная модель атома',k:'планетарная модель резерфорд опыт золотая фольга',d:'В центре маленькое тяжёлое положительное ядро, вокруг по орбитам электроны. Вывод из опыта Резерфорда: α-частицы через золотую фольгу, редкие отскакивали назад.'},
+{n:'Ядерная реакция',p:1,k:'ядерная реакция недостающая частица закон сохранения',d:'Превращение ядер при взаимодействии с частицами. Сумма A и сумма Z слева равны сумме справа.',f:'ΣA слева = ΣA справа<br>ΣZ слева = ΣZ справа',e:'²⁷₁₃Al + ⁴₂He → ³⁰₁₅P + ¹₀n'},
+{n:'Деление ядер',k:'деление ядер уран аэс',d:'Нейтрон разбивает тяжёлое ядро (уран-235) на два осколка, вылетают 2–3 нейтрона и много энергии. Так работает АЭС.'},
+{n:'Цепная реакция',k:'цепная реакция реактор стержни замедлитель',d:'Нейтроны от одного деления делят другие ядра, и реакция идёт сама. В реакторе её управляют стержнями (кадмий, бор), в бомбе нет.'},
+{n:'Критическая масса',k:'критическая масса',d:'Минимальная масса урана, при которой цепная реакция идёт сама.'},
+{n:'Термоядерный синтез',k:'термоядерный синтез слияние солнце звёзды',d:'Слияние лёгких ядер в более тяжёлое при миллионах градусов. Так светит Солнце.',f:'²₁H + ³₁H → ⁴₂He + ¹₀n + энергия'},
+{n:'Энергия связи',k:'энергия связи',d:'Энергия, нужная, чтобы разорвать ядро на отдельные нуклоны.',f:'E = Δm · c²'},
+{n:'Дефект масс',k:'дефект масс',d:'Разница между суммой масс нуклонов и массой ядра (Δm).',f:'E = Δm · c²'},
+{n:'Фотон (квант)',k:'фотон квант энергия света постоянная планка',d:'Порция энергии света. Чем выше частота, тем больше энергия.',f:'E = h · ν'},
+{n:'Линейчатый спектр',k:'линейчатый спектр сплошной уровни переход',d:'Яркие линии, которые излучает атом. У каждого элемента свой, по нему узнают состав звёзд. Фотон возникает при переходе электрона между уровнями.',f:'h·ν = E₂ − E₁'},
+{n:'Зиверт и беккерель',k:'зиверт беккерель доза активность радиация',d:'Зиверт (Зв) — единица дозы излучения. Беккерель (Бк) — единица активности источника.'},
+{n:'Ионизация',k:'ионизация ионизирует',d:'Превращение атомов в ионы. Сильнее всего ионизирует α, слабее всего γ.'},
+{n:'Приборы для частиц',k:'счётчик гейгера камера вильсона пузырьковая прибор',d:'Счётчик Гейгера считает частицы щелчками. Камера Вильсона показывает треки из капелек тумана, пузырьковая камера из пузырьков.'}
+];
+G.forEach(function(x){x.h1=norm(x.n);x.h2=norm(x.k);x.h3=norm(strip(x.d))});
+var gq=document.getElementById('g'),gres=document.getElementById('gres'),gch=document.getElementById('gchips');
+function gcard(x){return '<div class="card"><h2>'+x.n+'</h2><p><b>Что это:</b> '+x.d+'</p>'+(x.f?'<span class="f">'+x.f+'</span>':'')+(x.e?'<p><b>Пример:</b> '+x.e+'</p>':'')+'</div>'}
+function gsearch(){
+ var st=' что такое это такой такая такие значит означает формула формулы объясни расскажи ';
+ var ws=norm(gq.value).split(/[\s?!.,;:]+/).filter(function(w){return w.length>1&&st.indexOf(' '+w+' ')<0}).map(stem);
+ if(!ws.length){gres.innerHTML='<div class="emp">Напиши слово, например «полураспад», или тыкни на слово выше.</div>';return}
+ var r=[];
+ G.forEach(function(x){var sc=0;ws.forEach(function(w){if(x.h1.indexOf(w)>-1)sc+=3;if(x.h2.indexOf(w)>-1)sc+=2;if(x.h3.indexOf(w)>-1)sc+=1});if(sc)r.push([sc,x])});
+ r.sort(function(a,b){return b[0]-a[0]});
+ gres.innerHTML=r.length?r.slice(0,4).map(function(y){return gcard(y[1])}).join(''):'<div class="emp">Такого слова не нашёл. Попробуй написать по-другому или открой вкладку «Шпора по темам».</div>';
+}
+G.forEach(function(x){if(!x.p)return;var b=document.createElement('button');b.className='chip';b.textContent=x.n;b.onclick=function(){gq.value=x.n;gres.innerHTML=gcard(x)};gch.appendChild(b)});
+gq.addEventListener('input',gsearch);
+gsearch();
+var tabs=document.querySelectorAll('.tab');
+function tab(n){Array.prototype.forEach.call(tabs,function(b){b.classList.toggle('on',b.dataset.t===n)});document.getElementById('p-g').classList.toggle('hid',n!=='g');document.getElementById('p-s').classList.toggle('hid',n!=='s');if(n==='s')search()}
+Array.prototype.forEach.call(tabs,function(b){b.onclick=function(){tab(b.dataset.t)}});
 </script>
 </body>
 </html>
